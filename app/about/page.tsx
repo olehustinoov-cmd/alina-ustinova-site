@@ -30,15 +30,16 @@ export default function AboutPage() {
 
           <div className="lg:col-span-7 space-y-6 text-[17px] lg:text-[18px] leading-relaxed text-foreground/90">
             <Reveal as="p" delay={80}>
-              Alina&apos;s practice began in 2019 and has since grown into a
-              full-spectrum beauty studio in Miami, FL — covering makeup, brow
-              design, and the Russian manicure tradition.
+              Based in Miami, Alina is a beauty artist and educator working
+              across three disciplines: makeup, brow shaping, and Russian
+              manicure. Her practice is private, by appointment, and built
+              around long-term work with each client.
             </Reveal>
             <Reveal as="p" delay={140}>
-              Her work is grounded in the conviction that lasting beauty comes
-              from study, not embellishment. Every appointment begins with the
-              face: its proportions, its light, its history. Only then does the
-              brush, the blade, or the file begin its work.
+              Her approach is grounded in the conviction that lasting beauty
+              comes from study, not embellishment. Every appointment begins
+              with the face: its proportions, its light, its history. Only
+              then does the brush, the tweezer, or the file begin its work.
             </Reveal>
             <Reveal as="p" delay={200}>
               In addition to private clients, Alina coaches emerging
