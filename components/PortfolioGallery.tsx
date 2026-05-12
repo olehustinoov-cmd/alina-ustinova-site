@@ -192,40 +192,20 @@ export default function PortfolioGallery() {
           <button
             key={p.src}
             onClick={() => setLightboxIdx(i)}
-            className="group block text-left"
+            className={`group relative overflow-hidden bg-card border border-line ${aspectClass[p.aspect]}`}
             style={{
               animation: "fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both",
               animationDelay: `${(i % 9) * 50}ms`,
             }}
           >
-            <div className={`relative overflow-hidden bg-card border border-line ${aspectClass[p.aspect]}`}>
-              <Image
-                src={p.src}
-                alt={p.title}
-                fill
-                sizes="(max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-colors duration-500" />
-
-              {/* Index number top-left */}
-              <span className="absolute top-3 left-3 lg:top-4 lg:left-4 text-[10px] tracking-luxe uppercase text-background/80 mix-blend-difference">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-
-              {/* Category badge top-right, fades in on hover */}
-              <span className="absolute top-3 right-3 lg:top-4 lg:right-4 text-[10px] tracking-luxe uppercase text-background/0 group-hover:text-accent transition-colors duration-500">
-                {p.category}
-              </span>
-            </div>
-
-            {/* Caption below the photo */}
-            <div className="mt-3 lg:mt-4 px-1">
-              <p className="font-serif text-lg lg:text-xl leading-tight">{p.title}</p>
-              <p className="text-[10px] tracking-luxe uppercase text-muted mt-1.5">
-                {p.note}
-              </p>
-            </div>
+            <Image
+              src={p.src}
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+            />
+            <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/15 transition-colors duration-500" />
           </button>
         ))}
       </div>
@@ -276,26 +256,17 @@ export default function PortfolioGallery() {
           </button>
 
           <div
-            className="relative w-full h-full max-w-5xl max-h-[82vh] mx-6"
+            className="relative w-full h-full max-w-5xl max-h-[88vh] mx-6"
             onClick={(e) => e.stopPropagation()}
           >
             <Image
               src={filtered[lightboxIdx].src}
-              alt={filtered[lightboxIdx].title}
+              alt=""
               fill
               sizes="100vw"
               className="object-contain"
               priority
             />
-          </div>
-
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-center px-6">
-            <p className="font-serif text-xl lg:text-2xl text-background">
-              {filtered[lightboxIdx].title}
-            </p>
-            <p className="text-[10px] tracking-luxe uppercase text-background/60 mt-2">
-              {filtered[lightboxIdx].note} · {filtered[lightboxIdx].category}
-            </p>
           </div>
         </div>
       )}
